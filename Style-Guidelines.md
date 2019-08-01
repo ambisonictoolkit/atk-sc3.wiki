@@ -1,7 +1,9 @@
 _An overview of rules adopted for the atk library in SC3_
 
-## SuperColider core style
-In general, the [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
+## Overview
+Generally speaking:
+- The [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
+- "Receiver Notation" is preferred over "Functional Notation"
 
 ### Whitespace
 - **Tabs** are used, not spaces. Tab length is set to 4 spaces.
@@ -56,6 +58,7 @@ a.switch(
 	}
 )
 ```
+
 #### `case` statements
 ##### Place the case, with enclosing brackets, on its own line.
 ```supercollider
@@ -77,6 +80,19 @@ pn = case
 This is more efficient.
 ```supercollider
 (test > 4 and: { test2.isNil }).if({ 
+	"yes".postln
+}, { 
+	"no".postln
+});
+
+// multi-line, multi-test
+(
+(test1 > 4) and: { 
+	test2.isNil and: {
+		test3.notNil 
+	}
+}
+).if({ 
 	"yes".postln
 }, { 
 	"no".postln
