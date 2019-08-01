@@ -8,14 +8,17 @@ In general, the [SuperCollider Style Guidelines](https://github.com/supercollide
 - A **newline** is place at the end of every file.
 
 ### Flow control
+
 #### `if` statements
+
 ##### "Receiver Notation" is preferred over "Functional Notation":
 ```supercollider
 (test > 4).if({ true }, { false });
 ```
+
 ##### Use only open curly brackets '`{`' when the `if` has no `else` case, or when there is no trailing method call:
 ```supercollider
-(test > 4).if{ true };	// no else case
+(test > 4).if{ true };		// no else case
 
 (test > 4).if({			// if/else case
 	"yes".postln
@@ -27,19 +30,31 @@ In general, the [SuperCollider Style Guidelines](https://github.com/supercollide
 	[1, 2, 3] 
 }).flop;
 ```
+
 ##### If it's clearer not to use receiver notation...
 avoid functional notation and put a space between `if` and its statement, and use curly braces to enclose the cases:
 ```supercollider
 if (test > 4) { 
 	"yes".postln
-} {					// space between case braces
+} {			// space between case braces
 	"no".postln
 };
 ```
 
 #### `switch` statements
 ```supercollider
-
+a = 5;
+a.switch(
+	{ 4 }, { 
+		"four" 
+	},
+	{ 5 }, { 
+		"five" 
+	},
+	{ 
+		"default" 
+	}
+)
 ```
 #### `case` statements
 ##### Place the case, with enclosing brackets, on its own line.
