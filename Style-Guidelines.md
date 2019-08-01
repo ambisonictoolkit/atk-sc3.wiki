@@ -4,8 +4,8 @@ _An overview of rules adopted for the atk library in SC3_
 In general, the [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
 
 ### Whitespace
-##### **Tabs** are used, not spaces. Tab length is set to 4 spaces.
-##### A **newline** is place at the end of every file.
+- **Tabs** are used, not spaces. Tab length is set to 4 spaces.
+- A **newline** is place at the end of every file.
 
 ### Flow control
 #### `if` statements
@@ -41,7 +41,19 @@ if (test > 4) {
 
 ```
 #### `case` statements
-
+##### Place the case, with enclosing brackets, on its own line.
+```supercollider
+pn = case
+{ pn.colonIndices.size == 0 } {
+	Atk.getMatrixExtensionSubPath(this.set, this.type) +/+ pn;
+}
+{ pn.colonIndices.size > 0 } {
+	Atk.getMatrixExtensionSubPath(this.set, this.type) +/+ pn;
+}
+{ 
+	/* default case */ 
+}
+```
 
 #### multi-test statements
 
