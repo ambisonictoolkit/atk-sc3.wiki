@@ -1,0 +1,57 @@
+_An overview of rules adopted for the atk library in SC3_
+
+## SuperColider core style
+In general, the [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
+
+### Whitespace
+##### **Tabs** are used, not spaces. Tab length is set to 4 spaces.
+##### A **newline** is place at the end of every file.
+
+### Flow control
+#### `if` statements
+##### "Receiver Notation" is preferred over "Functional Notation":
+```supercollider
+(test > 4).if({ true }, { false });
+```
+##### Use only open curly brackets '`{`' when the `if` has no `else` case, or when there is no trailing method call:
+```supercollider
+(test > 4).if{ true }; // no else case
+
+(test > 4).if({ // if/else case
+	"yes".postln
+}, { 
+	"no".postln
+});
+
+(test > 4).if({ // trailing method call
+	[1, 2, 3] 
+}).flop; 
+```
+##### if it's clearer not to use receiver notation, avoid functional notation and put a space between `if` and its statement, and use curly braces to enclose the cases:
+```supercollider
+if (test > 4) { 
+	"yes".postln
+} { 
+	"no".postln
+};
+```
+
+#### `switch` statements
+```supercollider
+
+```
+#### `case` statements
+
+
+#### multi-test statements
+
+##### Use the `and:` keyword (and related keywords) instead of `&&`, and enclose the second test in curly brackets. 
+This is more efficient.
+```supercollider
+if (test > 4 and: { test2.isNil }) { 
+	"yes".postln
+} { 
+	"no".postln
+};
+```
+
