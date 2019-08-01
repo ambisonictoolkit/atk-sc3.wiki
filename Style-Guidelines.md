@@ -99,3 +99,22 @@ This is more efficient.
 });
 ```
 
+#### `fork` and `defer`
+##### follow `fork` with curly braces only
+... unless you need to specify the clock explicitly, in which case, use functional notation with a parenthesis.
+
+```supercollider
+// default clock
+fork {
+	/* do something */
+	1.wait;
+	/* do something else*/
+};
+
+// clock specified
+fork({
+	/* do something */
+	1.wait;
+	/* do something else*/
+}, AppClock);
+```
