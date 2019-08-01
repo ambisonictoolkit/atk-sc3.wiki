@@ -15,23 +15,24 @@ In general, the [SuperCollider Style Guidelines](https://github.com/supercollide
 ```
 ##### Use only open curly brackets '`{`' when the `if` has no `else` case, or when there is no trailing method call:
 ```supercollider
-(test > 4).if{ true }; // no else case
+(test > 4).if{ true };	// no else case
 
-(test > 4).if({ // if/else case
+(test > 4).if({			// if/else case
 	"yes".postln
 }, { 
 	"no".postln
 });
 
-(test > 4).if({ // trailing method call
+(test > 4).if({			// trailing method call
 	[1, 2, 3] 
-}).flop; 
+}).flop;
 ```
-##### if it's clearer not to use receiver notation, avoid functional notation and put a space between `if` and its statement, and use curly braces to enclose the cases:
+##### If it's clearer not to use receiver notation...
+avoid functional notation and put a space between `if` and its statement, and use curly braces to enclose the cases:
 ```supercollider
 if (test > 4) { 
 	"yes".postln
-} { 
+} {					// space between case braces
 	"no".postln
 };
 ```
@@ -60,10 +61,10 @@ pn = case
 ##### Use the `and:` keyword (and related keywords) instead of `&&`, and enclose the second test in curly brackets. 
 This is more efficient.
 ```supercollider
-if (test > 4 and: { test2.isNil }) { 
+(test > 4 and: { test2.isNil }).if({ 
 	"yes".postln
-} { 
+}, { 
 	"no".postln
-};
+});
 ```
 
