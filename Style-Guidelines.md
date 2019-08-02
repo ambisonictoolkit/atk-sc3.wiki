@@ -47,10 +47,10 @@ if (test > 4) {
 ```supercollider
 a = 5;
 a.switch(
-	{ 4 }, { 
+	4, { 
 		"four" 
 	},
-	{ 5 }, { 
+	5, { 
 		"five" 
 	},
 	{ 
@@ -118,3 +118,5 @@ fork({
 	/* do something else*/
 }, AppClock);
 ```
+
+`asInt` >  `asInteger`
