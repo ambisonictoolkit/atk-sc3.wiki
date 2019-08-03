@@ -122,3 +122,8 @@ fork({
 `asInt` >  `asInteger`
 
 spaces surrounding operators
+exceptions: fractions: 1/2 pi/2, (3/2).sqrt, 3.sqrt/2, etc.
+spaces after commas
+
+var keyword always under first function line, followed by empty line?
+
