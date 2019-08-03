@@ -88,7 +88,7 @@ This is more efficient.
 // multi-line, multi-test
 (
 (test1 > 4) and: { 
-	test2.isNil and: {
+	test2.isNil or: {
 		test3.notNil 
 	}
 }
