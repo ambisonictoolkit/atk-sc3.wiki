@@ -35,6 +35,9 @@ Generally speaking:
 
 ##### If it's clearer not to use receiver notation...
 avoid functional notation and put a space between `if` and its statement, and use curly braces to enclose the cases:
+
+**UNDECIDED**
+
 ```supercollider
 if (test > 4) { 
 	"yes".postln
@@ -62,6 +65,9 @@ a.switch(
 #### `case` statements
 ##### Place the case, with enclosing brackets, on its own line.
 ```supercollider
+
+**UNDECIDED**
+
 pn = case
 { pn.colonIndices.size == 0 } {
 	Atk.getMatrixExtensionSubPath(this.set, this.type) +/+ pn;
@@ -103,6 +109,8 @@ This is more efficient.
 ##### follow `fork` with curly braces only
 ... unless you need to specify the clock explicitly, in which case, use functional notation with a parenthesis.
 
+**UNDECIDED**
+
 ```supercollider
 // default clock
 fork {
@@ -119,11 +127,16 @@ fork({
 }, AppClock);
 ```
 
-`asInt` >  `asInteger`
+### Operators
+##### Spaces should surround operators, including caparison operators.
+Exceptions include _fractions_ and _common quantities_: `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
 
-spaces surrounding operators
-exceptions: fractions: 1/2 pi/2, (3/2).sqrt, 3.sqrt/2, etc.
-spaces after commas
+### Commas
+##### Spaces always follow commas.
 
+### `var` keyword
 var keyword always under first function line, followed by empty line?
+
+### `arg` keyword
+#### Use *pipes* instead of the arg keyword.
 
