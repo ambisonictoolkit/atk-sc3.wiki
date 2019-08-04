@@ -3,13 +3,15 @@ _An overview of rules adopted for the atk library in SC3_
 Table of Contents
 =================
 
-* [Overview](#overview)
-  * [Whitespace](#whitespace)
-  * [Flow control](#flow-control)
-  * [Operators](#operators)
-  * [Commas](#commas)
-  * [var keyword](#var-keyword)
-  * [arg keyword](#arg-keyword)
+* [Table of Contents](#table-of-contents)
+  * [Overview](#overview)
+    * [Whitespace](#whitespace)
+    * [Operators](#operators)
+    * [Commas](#commas)
+    * [arg/var keyword](#argvar-keyword)
+    * [Flow control \- <strong>UNDECIDED</strong>](#flow-control---undecided)
+    * [fork and defer](#fork-and-defer)
+    * [multi\-test comparisons](#multi-test-comparisons)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
