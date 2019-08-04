@@ -23,7 +23,21 @@ Generally speaking:
 - **Tabs** are used, not spaces. Tab length is set to 4 spaces.
 - A **newline** is place at the end of every file.
 
-### Flow control
+### Operators
+
+##### Spaces should surround operators, including caparison operators.
+Exceptions include _fractions_ and _common quantities_: `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
+
+### Commas
+##### Spaces always follow commas.
+
+### arg/var keyword
+
+##### Use `|pipes|` instead of the `arg` keyword.
+
+##### [UNDECIDED] `var` keyword always under first function line, followed by empty line?
+
+### Flow control - **UNDECIDED**
 
 #### `if` statements
 
@@ -49,8 +63,6 @@ Generally speaking:
 
 ##### If it's clearer not to use receiver notation...
 avoid functional notation and put a space between `if` and its statement, and use curly braces to enclose the cases:
-
-**UNDECIDED**
 
 ```supercollider
 if (test > 4) { 
@@ -80,8 +92,6 @@ a.switch(
 ##### Place the case, with enclosing brackets, on its own line.
 ```supercollider
 
-**UNDECIDED**
-
 pn = case
 { pn.colonIndices.size == 0 } {
 	Atk.getMatrixExtensionSubPath(this.set, this.type) +/+ pn;
@@ -93,8 +103,28 @@ pn = case
 	/* default case */ 
 }
 ```
+### `fork` and `defer`
+##### follow `fork` with curly braces only
+... unless you need to specify the clock explicitly, in which case, use functional notation with a parenthesis.
 
-#### multi-test statements
+```supercollider
+// default clock
+fork {
+	/* do something */
+	1.wait;
+	/* do something else*/
+};
+
+// clock specified
+fork({
+	/* do something */
+	1.wait;
+	/* do something else*/
+}, AppClock);
+```
+
+### multi-test comparisons
+Taken from SC's style recommendations.
 
 ##### Use the `and:` keyword (and related keywords) instead of `&&`, and enclose the second test in curly brackets. 
 This is more efficient.
@@ -119,38 +149,5 @@ This is more efficient.
 });
 ```
 
-#### `fork` and `defer`
-##### follow `fork` with curly braces only
-... unless you need to specify the clock explicitly, in which case, use functional notation with a parenthesis.
 
-**UNDECIDED**
-
-```supercollider
-// default clock
-fork {
-	/* do something */
-	1.wait;
-	/* do something else*/
-};
-
-// clock specified
-fork({
-	/* do something */
-	1.wait;
-	/* do something else*/
-}, AppClock);
-```
-
-### Operators
-##### Spaces should surround operators, including caparison operators.
-Exceptions include _fractions_ and _common quantities_: `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
-
-### Commas
-##### Spaces always follow commas.
-
-### `var` keyword
-var keyword always under first function line, followed by empty line?
-
-### `arg` keyword
-#### Use *pipes* instead of the arg keyword.
 
