@@ -64,7 +64,7 @@ Exceptions include _fractions_ and _common quantities_: `1/2`, `pi/2`, `(3/2).sq
 ```
 
 ##### If it's clearer not to use receiver notation...
-avoid functional notation and put a space between `if` and its statement, and use curly braces to enclose the cases:
+put a space between `if` and its statement, and use curly braces to enclose the cases, not parentheses:
 
 ```supercollider
 if (test > 4) { 
