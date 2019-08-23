@@ -12,6 +12,7 @@ Table of Contents
     * [Flow control \- <strong>UNDECIDED</strong>](#flow-control---undecided)
     * [fork and defer](#fork-and-defer)
     * [multi\-test comparisons](#multi-test-comparisons)
+    * [Instance methods in the local context \- <strong>UNDECIDED</strong>](#Instance-methods-in-the-local-context---undecided)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
@@ -152,5 +153,15 @@ This is more efficient.
 });
 ```
 
+### Instance methods in the local context - **UNDECIDED**
+Within an instance method, use the keyword `this` to explicitly refer to instance variables.
 
+```
+MyClass {
+    var instVar;
 
+    instanceMethod { |arg|
+        this.instVar = arg 
+    }
+}
+```
