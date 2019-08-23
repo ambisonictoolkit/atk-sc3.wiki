@@ -20,6 +20,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 Generally speaking:
 - The [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
 - "Receiver Notation" is preferred over "Functional Notation"
+- [UNDECIDED] Explicit expression is preferred over terse and "Syntax Shortcut" reliant code.
 
 ### Whitespace
 - **Tabs** are used, not spaces. Tab length is set to 4 spaces.
