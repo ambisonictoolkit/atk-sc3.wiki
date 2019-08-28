@@ -65,7 +65,7 @@ The ATK generally prefers this hierarchy of the above distinctions
   - e.g., `defer` statement (`delta` arg specified) and `fork` statement (`clock` arg specified)
     - These two cases happen with functional syntax, anyway, so that shouldn't be a problem
 #### `Function` method calls
-For method calls on `Function`, especially those functions representing a multi-line code block, _Functional_ notation is preferred. Just remember: _"Functional on a function!"_
+For method calls on `Function`, especially those functions representing a multi-line code block, _Functional_ notation is preferred. Just remember: _"Functional on a function!"_™
 - E.g. `fork`, `defer`, `block`, etc.
 
 
