@@ -73,16 +73,18 @@ For method calls on `Function`, especially those functions containing a multi-li
 fork {
 	a = 45 / 23;
 	"okok".postln;
-	35
+	a * 2
 };
-// Functional - verbose (additional trailing arguments)
-fork({
-	a = 45 / 23;
-	"okok".postln;
-	35
-}, AppClock
-);
 
+// Functional - verbose (additional trailing arguments)
+fork (
+	{
+		a = 45 / 23;
+		"okok".postln;
+		a * 2
+	}, 
+	AppClock
+);
 ```
 Just remember: _"Functional on a function!"™_
 
