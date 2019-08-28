@@ -29,16 +29,23 @@ Generally speaking:
 ## Style Hierarchy
 Styles can be broken down into two differentiating characteristics:
 #### 1) Notation
+- *Receiver Notation* (Generally preferred)
+```
+3.series(4, 10)
+```
 - *Functional Notation*
 ```
 series(3, 4, 10)
 ```
-- *Receiver Notation*
-```
-3.series(4, 10)
-```
 #### 2) Verbosity
-
+- *Sparse* ("modern", generally preferred)
+```supercollider
+k.isNumber.if {			// no parenthesis, space follows 'if'
+	"This is true!".postln 
+} {				// no comma, space separates cases
+	"This is false!".postln
+};
+```
 - *Verbose*
 ```supercollider
 k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
@@ -46,15 +53,6 @@ k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
 }, {				// comma-separated cases
 	"This is false!".postln
 });
-```
-
-- *Sparse* ("modern")
-```supercollider
-k.isNumber.if {			// no parenthesis, space follows 'if'
-	"This is true!".postln 
-} {				// no comma, space separates cases
-	"This is false!".postln
-};
 ```
 
 ### Hierarchy
