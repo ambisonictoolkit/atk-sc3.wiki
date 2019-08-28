@@ -28,7 +28,7 @@ Generally speaking:
 
 ## Style Hierarchy
 Styles can be broken down into two differentiating characteristics:
-### 1) Notation
+#### 1) Notation
 - *Functional Notation*
 ```
 series(3, 4, 10)
@@ -37,7 +37,8 @@ series(3, 4, 10)
 ```
 3.series(4, 10)
 ```
-### 2) Verbosity
+#### 2) Verbosity
+
 - *Verbose*
 ```supercollider
 k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
@@ -45,8 +46,8 @@ k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
 }, {				// comma-separated cases
 	"This is false!".postln
 });
-
 ```
+
 - *Sparse* ("modern")
 ```supercollider
 k.isNumber.if {			// no parenthesis, space follows 'if'
@@ -56,12 +57,17 @@ k.isNumber.if {			// no parenthesis, space follows 'if'
 };
 ```
 
-
-- receiver: sparse - modern 
-- functional: sparse - modern where receiver syntax is not available or the code will read clearer. 
-- verbose syntax - in cases where sparse syntax is not possible
-  - e.g., defer statement (delta specified) and fork statement (clock specified)
+### Hierarchy
+The ATK generally prefers this hierarchy of the above distinctions
+1. _Receiver—sparse_
+2. _Functional—sparse_ - where receiver syntax is not available or the code will read clearer
+3. _Functional-verbose_ - in cases where sparse syntax is not possible
+  - e.g., `defer` statement (`delta` arg specified) and `fork` statement (`clock` arg specified)
     - These two cases happen with functional syntax, anyway, so that shouldn't be a problem
+#### `Function` method calls
+For method calls on `Function`, especially those functions representing a multi-line code block, _Functional_ notation is preferred. Just remember: _"Functional on a function!"_
+- E.g. `fork`, `defer`, `block`, etc.
+
 
 ### Whitespace
 - **Tabs** are used, not spaces. Tab length is set to 4 spaces.
