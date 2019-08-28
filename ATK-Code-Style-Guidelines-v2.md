@@ -44,10 +44,10 @@ k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
 	"This is true!".postln
 }, {				// comma-separated cases
 	"This is false!".postln
-})
+});
 
 ```
-- *Sparse*
+- *Sparse* ("modern")
 ```supercollider
 k.isNumber.if {			// no parenthesis, space follows 'if'
 	"This is true!".postln 
