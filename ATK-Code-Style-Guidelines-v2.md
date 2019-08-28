@@ -1,0 +1,179 @@
+_An overview of rules adopted for the ATK library in SC3_
+
+Table of Contents
+=================
+
+* [Table of Contents](#table-of-contents)
+  * [Overview](#overview)
+    * [Whitespace](#whitespace)
+    * [Operators](#operators)
+    * [Commas](#commas)
+    * [arg/var keyword](#argvar-keyword)
+    * [Flow control \- <strong>UNDECIDED</strong>](#flow-control---undecided)
+    * [fork and defer](#fork-and-defer)
+    * [multi\-test comparisons](#multi-test-comparisons)
+    * [Instance methods in the local context \- <strong>UNDECIDED</strong>](#Instance-methods-in-the-local-context---undecided)
+    * [Coordinate and transform arguments \- <strong>UNDECIDED</strong>](#Coordinate-and-transform-arguments---undecided)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
+
+
+## Overview
+Generally speaking:
+- The [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
+- "Receiver Notation" is preferred over "Functional Notation"
+- [UNDECIDED] Explicit expression is preferred over terse and "Syntax Shortcut" reliant code.
+- 
+
+## Style Hierarchy
+- receiver: sparse - modern 
+- functional: sparse - modern where receiver syntax is not available or the code will read clearer. 
+- verbose syntax - in cases where sparse syntax is not possible
+  - e.g., defer statement (delta specified) and fork statement (clock specified)
+    - These two cases happen with functional syntax, anyway, so that shouldn't be a problem
+
+### Whitespace
+- **Tabs** are used, not spaces. Tab length is set to 4 spaces.
+- A **newline** is place at the end of every file.
+
+### Operators
+
+##### Spaces should surround operators, including caparison operators.
+Exceptions include _fractions_ and _common quantities_: `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
+
+### Commas
+##### Spaces always follow commas.
+
+### arg/var keyword
+
+##### Use `|pipes|` instead of the `arg` keyword.
+
+##### [UNDECIDED] `var` keyword always under first function line, followed by empty line?
+
+### Flow control - **UNDECIDED**
+
+#### `if` statements
+
+##### "Receiver Notation" is preferred over "Functional Notation":
+```supercollider
+(test > 4).if({ true }, { false });
+```
+
+##### Use only open curly brackets '`{`' when the `if` has no `else` case, or when there is no trailing method call:
+```supercollider
+(test > 4).if{ true };		// no else case
+
+(test > 4).if({			// if/else case
+	"yes".postln
+}, { 
+	"no".postln
+});
+
+(test > 4).if({			// trailing method call
+	[1, 2, 3] 
+}).flop;
+```
+
+##### If it's clearer not to use receiver notation...
+put a space between `if` and its statement, and use curly braces to enclose the cases, not parentheses:
+
+```supercollider
+if (test > 4) { 
+	"yes".postln
+} {			// space between case braces
+	"no".postln
+};
+```
+
+#### `switch` statements
+```supercollider
+a = 5;
+a.switch(
+	4, { 
+		"four" 
+	},
+	5, { 
+		"five" 
+	},
+	{ 
+		"default" 
+	}
+)
+```
+
+#### `case` statements
+##### Place the case, with enclosing brackets, on its own line.
+```supercollider
+
+pn = case
+{ pn.colonIndices.size == 0 } {
+	Atk.getMatrixExtensionSubPath(this.set, this.type) +/+ pn;
+}
+{ pn.colonIndices.size > 0 } {
+	Atk.getMatrixExtensionSubPath(this.set, this.type) +/+ pn;
+}
+{ 
+	/* default case */ 
+}
+```
+### `fork` and `defer`
+##### follow `fork` with curly braces only
+... unless you need to specify the clock explicitly, in which case, use functional notation with a parenthesis.
+
+```supercollider
+// default clock
+fork {
+	/* do something */
+	1.wait;
+	/* do something else*/
+};
+
+// clock specified
+fork({
+	/* do something */
+	1.wait;
+	/* do something else*/
+}, AppClock);
+```
+
+### multi-test comparisons
+Taken from SC's style recommendations.
+
+##### Use the `and:` keyword (and related keywords) instead of `&&`, and enclose the second test in curly brackets. 
+This is more efficient.
+```supercollider
+(test > 4 and: { test2.isNil }).if({ 
+	"yes".postln
+}, { 
+	"no".postln
+});
+
+// multi-line, multi-test
+(
+(test1 > 4) and: { 
+	test2.isNil or: {
+		test3.notNil 
+	}
+}
+).if({ 
+	"yes".postln
+}, { 
+	"no".postln
+});
+```
+
+### Instance methods in the local context - **UNDECIDED**
+Within an instance method, use the keyword `this` to explicitly refer to instance variables.
+
+```
+MyClass {
+    var instVar;
+
+    instanceMethod { |arg|
+        this.instVar = arg 
+    }
+}
+```
+
+### Coordinate and transform arguments - **UNDECIDED**
+TBD
