@@ -60,12 +60,10 @@ The ATK generally prefers this hierarchy of the above distinctions
 1. _Receiver - sparse_
 2. _Functional - sparse_ - where receiver syntax is not available or the code will read clearer
 3. _Functional - verbose_ - in cases where sparse syntax is not possible
-  - e.g., `defer` statement with *`delta`* arg specified) and *`fork`* statement (`clock` arg specified)
+  - e.g., `defer` statement with `*delta*` arg specified, and `fork` statement with `*clock*` arg specified.
     - These two cases happen with functional syntax, anyway, so that shouldn't be a problem
 #### Oddity: `Function` method calls
-For method calls on `Function`, especially those functions containing a multi-line code block, _Functional_ notation is preferred — _sparse_ with no additional arguments, _verbose_ when arguments follow the function.
-
-  - E.g. `fork`, `defer`, `block`, etc.
+For method calls on `Function`, especially those functions containing a multi-line code block, _Functional_ notation is preferred — _sparse_ with no additional arguments, _verbose_ when arguments follow the function. E.g. `fork`, `defer`, `block`, etc.
 ```
 // Functional - sparse
 fork {
