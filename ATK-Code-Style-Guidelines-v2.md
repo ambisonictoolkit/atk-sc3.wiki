@@ -68,7 +68,22 @@ The ATK generally prefers this hierarchy of the above distinctions
 For method calls on `Function`, especially those functions containing a multi-line code block, _Functional_ notation is preferred — _sparse_ with no additional arguments, _verbose_ when arguments follow the function.
 
   - E.g. `fork`, `defer`, `block`, etc.
+```
+// Functional - sparse
+fork {
+	a = 45 / 23;
+	"okok".postln;
+	35
+};
+// Functional - verbose (additional trailing arguments)
+fork({
+	a = 45 / 23;
+	"okok".postln;
+	35
+}, AppClock
+);
 
+```
 Just remember: _"Functional on a function!"™_
 
 An exception: one-liners:
