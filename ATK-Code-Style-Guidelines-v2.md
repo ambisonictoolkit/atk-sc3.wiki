@@ -84,21 +84,20 @@ fork (
 ```
 Just remember: _"Functional on a function!"™_
 
-An exception: one-liners:
+*An exception*—one-liners:
 ```supercollider
-{ "post in two...".postln }.defer(2);   // ok
+{ "post in two...".postln }.defer(2);   // receiver style ok for one-liners (optional)
 ```
 
 
-
-### Whitespace
+### Whitespace, EOF
 - **Tabs** are used, not spaces. Tab length is set to 4 spaces.
 - A **newline** is place at the end of every file.
 
 ### Operators
 
 ##### Spaces should surround operators, including caparison operators.
-Exceptions include _fractions_ and _common quantities_: `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
+*Exceptions* include _fractions_ and _common quantities_: `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
 
 ### Commas
 ##### Spaces always follow commas.
