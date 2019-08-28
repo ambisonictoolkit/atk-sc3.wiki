@@ -59,13 +59,13 @@ k.isNumber.if {			// no parenthesis, space follows 'if'
 
 ### Hierarchy
 The ATK generally prefers this hierarchy of the above distinctions
-1. _Receiver—sparse_
-2. _Functional—sparse_ - where receiver syntax is not available or the code will read clearer
-3. _Functional-verbose_ - in cases where sparse syntax is not possible
+1. _Receiver - sparse_
+2. _Functional - sparse_ - where receiver syntax is not available or the code will read clearer
+3. _Functional - verbose_ - in cases where sparse syntax is not possible
   - e.g., `defer` statement (`delta` arg specified) and `fork` statement (`clock` arg specified)
     - These two cases happen with functional syntax, anyway, so that shouldn't be a problem
 #### `Function` method calls
-For method calls on `Function`, especially those functions representing a multi-line code block, _Functional_ notation is preferred. Just remember: _"Functional on a function!"_™
+For method calls on `Function`, especially those functions representing a multi-line code block, _Functional_ notation is preferred. Just remember: _"Functional on a function!"™_
 - E.g. `fork`, `defer`, `block`, etc.
 
 
