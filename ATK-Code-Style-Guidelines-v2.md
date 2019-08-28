@@ -25,7 +25,38 @@ Generally speaking:
 - [UNDECIDED] Explicit expression is preferred over terse and "Syntax Shortcut" reliant code.
 - 
 
+
 ## Style Hierarchy
+Styles can be broken down into two differentiating characteristics:
+### 1) Notation
+- *Functional Notation*
+```
+series(3, 4, 10)
+```
+- *Receiver Notation*
+```
+3.series(4, 10)
+```
+### 2) Verbosity
+- *Verbose*
+```supercollider
+k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
+	"This is true!".postln
+}, {				// comma-separated cases
+	"This is false!".postln
+})
+
+```
+- *Sparse*
+```supercollider
+k.isNumber.if {			// no parenthesis, space follows 'if'
+	"This is true!".postln 
+} {				// no comma, space separates cases
+	"This is false!".postln
+};
+```
+
+
 - receiver: sparse - modern 
 - functional: sparse - modern where receiver syntax is not available or the code will read clearer. 
 - verbose syntax - in cases where sparse syntax is not possible
