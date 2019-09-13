@@ -18,12 +18,13 @@ Table of Contents
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
 
-## Overview
-Generally speaking:
+## Guidelines Overview
 - The [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
-- "Receiver Notation" is preferred over "Functional Notation"
-- [UNDECIDED] Explicit expression is preferred over terse and "Syntax Shortcut" reliant code.
-- 
+- The ATK generally prefers _Receiver-verbose_.
+- Except for flow control, for which _Functional-verbose_ style is preferred. 
+  - Notable exceptions are `do` and `collect`, for which _Receiver-verbose_ is also preferred.
+- Explicit expression is preferred over terse "Syntax Shortcut" code.
+- Deviations from the guidelines should be minimized, though local context may dictate that another style is decidedly more legible. For example one-line flow control.
 
 
 ## Style Hierarchy
@@ -33,20 +34,12 @@ Styles can be broken down into two differentiating characteristics:
 ```supercollider
 3.series(4, 10)
 ```
-- *Functional Notation*
+- *Functional Notation* (Preferred for flow control)
 ```supercollider
 series(3, 4, 10)
 ```
 #### 2) Verbosity
-- *Sparse* ("modern", generally preferred)
-```supercollider
-k.isNumber.if {			// no parenthesis, space follows 'if'
-	"This is true!".postln 
-} {				// no comma, space separates cases
-	"This is false!".postln
-};
-```
-- *Verbose*
+- *Verbose* (Generally preferred)
 ```supercollider
 k.isNumber.if({			// includes parenthesis, compact, no space after 'if'
 	"This is true!".postln
@@ -54,25 +47,28 @@ k.isNumber.if({			// includes parenthesis, compact, no space after 'if'
 	"This is false!".postln
 });
 ```
+- *Sparse* ("modern", not preferred)
+```supercollider
+k.isNumber.if {			// no parenthesis, space follows 'if'
+	"This is true!".postln 
+} {				// no comma, space separates cases
+	"This is false!".postln
+};
+```
 
-### ATK's Style Hierarchy
-The ATK generally prefers _Receiver-verbose_, except for flow control, for which _Functional-verbose_ style is preferred. Notable exceptions are `do` and `collect`, for which _Receiver-verbose_ is also preferred.
 
-Note that the more common deviations from these rules are, for example, one-liner statements, for which local context will dictate which is most legible. Examples of such exceptions are given below.
-
-### Flow control
+## Flow control
 _Functional-verbose_ style is preferred for flow control. Flow control intervenes in the sequential execution of code—where execution might be forked, skipped, looped, etc. Some examples include `if`, `switch`, `case`, `while`, `defer`, `fork`, `for`, `forBy`, `block`.
 
 Notable *exceptions* include `do`, and `collect`, for which _Receiver-verbose_ style is preferred.
 
-#### `if`
+### `if`
 ```supercollider
 // if - true only
 k.isNumber.if({
 	"okok".postln;
 	35 - 24
 });
-
 
 // if - true and false cases
 k.isNumber.if({
@@ -90,7 +86,7 @@ k.isNumber.if({ "okok".postln });
 x = k.isNumber.if({ 35 }, { -1 });
 ```
 
-#### `switch`
+### `switch`
 ```supercollider
 result = switch(a,
 	\one, { 1 },	// one-line function stays on same line [UND]
@@ -105,7 +101,7 @@ result = switch(a,
 // switch - very short
 x = a.switch(13, { 1 }, 24, { -1 });
 ```
-#### `case`
+### `case`
 ```supercollider
 result = case(
 	{ a == \one } { 1 }		// one-line function stays on same line [UND]
@@ -118,7 +114,7 @@ result = case(
 );
 ```
 
-#### `while`
+### `while`
 ```supercollider
 (
 var i = 0;
@@ -130,7 +126,7 @@ while({ i < 12 }, {  // start function on same line (coincides with defer/fork a
 )
 ```
 
-#### `do`, `collect`
+### `do`, `collect`
 ```supercollider
 // multi-line
 (
@@ -147,46 +143,52 @@ while({ i < 12 }, {  // start function on same line (coincides with defer/fork a
 squares = 12.collect({ |elem| elem.squared });
 ```
 
-#### `collect`
+### `fork`, `defer`
 ```supercollider
-// multi-line
-(
-12.do({ |item, i|
-	var myVar;
+// fork/defer - multi-line, no second arg specified
+fork({
+	callMyAsyncProcess();
+	"giving the process some breathing room".postln;
+	1.5.wait;
+	okKeepMoving();
+});
 
-	myVar = item.squared;
-	item.postln;
-	myVar.postln;
-})
-)
-
-// short, single line
-12.do({ |item| item.postln });
-```
-
-For method calls on `Function`, especially those functions containing a multi-line code block, _Functional_ notation is preferred — _sparse_ with no additional arguments, _verbose_ when arguments follow the function. E.g. `fork`, `defer`, `block`, etc.
-```supercollider
-// Functional - sparse
-fork {
-	a = 45 / 23;
-	"okok".postln;
-	a * 2
-};
-
-// Functional - verbose (additional trailing arguments)
-fork (
-	{
+// multi-line, no second arg specified
+// may be clearer in some cases
+defer(
+	{			// ... to start function on following line
 		a = 45 / 23;
 		"okok".postln;
-		a * 2
-	}, 
+		myButton.state = 2;
+	}
+);
+
+// defer/fork - multi-line second arg specified
+fork({					// start function on same line
+	a = 45 / 23;
+	"okok".postln;
+	35
+},
+AppClock			// second arg on own line
+);
+
+// Functional-verbose
+// defer/fork - multi-line second arg specified
+// may be clearer in some cases...
+fork(
+	{			// ... to start function on following line
+		a = 45 / 23;
+		"okok".postln;
+		
+	},
 	AppClock
 );
-```
 
-*An exception*—one-liners:
-```supercollider
-{ "post in two...".postln }.defer(2);   // receiver style ok for one-liners (optional)
+// a short one-liner
+defer({ mySlider.value_(0.7) }, 2);
+
+// exception receiver notation ok on one line
+{ mySlider.value_(0.7) }.defer(2);
 ```
 
 
