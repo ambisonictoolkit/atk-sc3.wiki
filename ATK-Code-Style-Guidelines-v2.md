@@ -30,11 +30,11 @@ Generally speaking:
 Styles can be broken down into two differentiating characteristics:
 #### 1) Notation
 - *Receiver Notation* (Generally preferred)
-```
+```supercollider
 3.series(4, 10)
 ```
 - *Functional Notation*
-```
+```supercollider
 series(3, 4, 10)
 ```
 #### 2) Verbosity
@@ -64,7 +64,7 @@ The ATK generally prefers this hierarchy of the above distinctions
     - These two cases happen with functional syntax, anyway, so that shouldn't be a problem
 #### Oddity: `Function` method calls
 For method calls on `Function`, especially those functions containing a multi-line code block, _Functional_ notation is preferred — _sparse_ with no additional arguments, _verbose_ when arguments follow the function. E.g. `fork`, `defer`, `block`, etc.
-```
+```supercollider
 // Functional - sparse
 fork {
 	a = 45 / 23;
@@ -223,7 +223,7 @@ This is more efficient.
 ### Instance methods in the local context - **UNDECIDED**
 Within an instance method, use the keyword `this` to explicitly refer to instance variables.
 
-```
+```supercollider
 MyClass {
     var instVar;
 
