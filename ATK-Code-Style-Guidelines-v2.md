@@ -17,10 +17,10 @@ _An overview of rules adopted for the ATK library in SC3_
   * [multi\-test comparisons](#multi-test-comparisons)
   * [Instance methods in the local context](#instance-methods-in-the-local-context)
   * [Coordinate and transform arguments](#coordinate-and-transform-arguments)
-    * [\.new()](#new)
-    * [Element Access](#element-access)
-    * [Comment spacing](#comment-spacing)
-    * [Avoid extraneous compound operations](#avoid-extraneous-compound-operations)
+  * [\.new()](#new)
+  * [Element Access](#element-access)
+  * [Comment spacing](#comment-spacing)
+  * [Avoid extraneous compound operations](#avoid-extraneous-compound-operations)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
