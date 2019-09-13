@@ -234,4 +234,21 @@ MyClass {
 ```
 
 ### Coordinate and transform arguments - **UNDECIDED**
-TBD
+**Use `theta` and `phi` for _azimuth_ and _elevation_ angles, and `radius` for radial arguments.**
+
+```supercollider
+HoaEncodeDirection.ar(in, theta, phi, radius, order)
+```
+
+**For a transform with a single angular argument, use `angle`.**
+
+```supercollider
+HoaRotate.ar(in, angle, order)
+```
+
+**For a transform with multiple angular arguments, use names indicating roles.**
+
+```supercollider
+HoaYPR.ar(in, yaw, pitch, roll, order)
+HoaNFCtrl.ar(in, encRadius, decRadius, order)
+```
