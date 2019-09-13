@@ -115,12 +115,12 @@ x = a.switch(13, { 1 }, 24, { -1 });
 ### `case`
 ```supercollider
 result = case(
-	{ a == \one } { 1 }		// one-line function stays on same line
-	{ a == \two } {
+	{ a == \one }, { 1 },		// one-line function stays on same line
+	{ a == \two }, {
 		"picked two".postln;
 		2
-	}
-	{ a == \three } { 3 }
+	},
+	{ a == \three }, { 3 },
 	{ "default" }
 );
 ```
