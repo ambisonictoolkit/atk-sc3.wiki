@@ -1,26 +1,26 @@
 _An overview of rules adopted for the ATK library in SC3_
 
-  * [Guidelines Overview](#guidelines-overview)
-  * [Style Hierarchy](#style-hierarchy)
-      * [1) Notation](#1-notation)
-      * [2) Verbosity](#2-verbosity)
-  * [Flow control](#flow-control)
-    * [if](#if)
-    * [switch](#switch)
-    * [case](#case)
-    * [while](#while)
-    * [do, collect](#do-collect)
-    * [fork, defer](#fork-defer)
-    * [Whitespace, operators, parentheses](#whitespace-operators-parentheses)
-    * [arg, var keywords](#arg-var-keywords)
-    * [multi\-test comparisons](#multi-test-comparisons)
-    * [Instance methods in the local context](#instance-methods-in-the-local-context)
-    * [Coordinate and transform arguments](#coordinate-and-transform-arguments)
-      * [\.new()](#new)
-      * [Element Access](#element-access)
-      * [Comment spacing](#comment-spacing)
-
-Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
+* [Guidelines Overview](#guidelines-overview)
+* [Style Hierarchy](#style-hierarchy)
+    * [1) Notation](#1-notation)
+    * [2) Verbosity](#2-verbosity)
+* [Flow control](#flow-control)
+  * [if](#if)
+  * [switch](#switch)
+  * [case](#case)
+  * [while](#while)
+  * [do, collect](#do-collect)
+  * [fork, defer](#fork-defer)
+* [Syntax Guidelines](#syntax-guidelines)
+  * [Whitespace, operators, parentheses](#whitespace-operators-parentheses)
+  * [arg, var keywords](#arg-var-keywords)
+  * [multi\-test comparisons](#multi-test-comparisons)
+  * [Instance methods in the local context](#instance-methods-in-the-local-context)
+  * [Coordinate and transform arguments](#coordinate-and-transform-arguments)
+    * [\.new()](#new)
+    * [Element Access](#element-access)
+    * [Comment spacing](#comment-spacing)
+    * [Avoid extraneous compound operations](#avoid-extraneous-compound-operations)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
@@ -281,13 +281,13 @@ HoaYPR.ar(in, yaw, pitch, roll, order)
 HoaNFCtrl.ar(in, encRadius, decRadius, order)
 ```
 
-#### `.new()`
+### `.new()`
 - `Object.new()` is preferred to `Object()`. Though in areas of dense object instantiation, `Object()` may be preferred (e.g. UI elements).
 
-#### Element Access
+### Element Access
 - `array[i]` is preferred to `array.at(i)`.
 
-#### Comment spacing
+### Comment spacing
 - Align nearby comments and offset from the code.
 ```supercollider
 ^(beamShape == nil).if({
@@ -297,7 +297,7 @@ HoaNFCtrl.ar(in, encRadius, decRadius, order)
 })
 ```
 
-#### Avoid extraneous compound operations
+### Avoid extraneous compound operations
 - Avoid chaining too many methods together or performing calculations within the argument list of method calls. Use well-named temporary variables to carry your intermediate values along so it's clear what produces your returned values.
 ```supercollider
 // Too crowded!
