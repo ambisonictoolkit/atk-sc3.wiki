@@ -48,7 +48,7 @@ k.isNumber.if {			// no parenthesis, space follows 'if'
 ```
 - *Verbose*
 ```supercollider
-k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
+k.isNumber.if({			// includes parenthesis, compact, no space after 'if'
 	"This is true!".postln
 }, {				// comma-separated cases
 	"This is false!".postln
@@ -63,7 +63,7 @@ Note that the more common deviations from these rules are, for example, one-line
 ### Flow control
 _Functional-verbose_ style is preferred for flow control. Flow control intervenes in the sequential execution of code—where execution might be forked, skipped, looped, etc. Some examples include `if`, `switch`, `case`, `while`, `defer`, `fork`, `for`, `forBy`, `block`.
 
-Notable exceptions include `do`, and `collect`, for which _Receiver-verbose_ style is preferred.
+Notable *exceptions* include `do`, and `collect`, for which _Receiver-verbose_ style is preferred.
 
 #### `if`
 ```supercollider
