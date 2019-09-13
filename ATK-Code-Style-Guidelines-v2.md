@@ -55,14 +55,115 @@ k.isNumber.if({			// includes parenthesis, compact (no space after 'if')
 });
 ```
 
-### Hierarchy
-The ATK generally prefers this hierarchy of the above distinctions
-1. _Receiver - sparse_
-2. _Functional - sparse_ - where receiver syntax is not available or the code will read clearer
-3. _Functional - verbose_ - in cases where sparse syntax is not possible
-  - e.g., `defer` statement with `*delta*` arg specified, and `fork` statement with `*clock*` arg specified.
-    - These two cases happen with functional syntax, anyway, so that shouldn't be a problem
-#### Oddity: `Function` method calls
+### ATK's Style Hierarchy
+The ATK generally prefers _Receiver-verbose_, except for flow control, for which _Functional-verbose_ style is preferred. Notable exceptions are `do` and `collect`, for which _Receiver-verbose_ is also preferred.
+
+Note that the more common deviations from these rules are, for example, one-liner statements, for which local context will dictate which is most legible. Examples of such exceptions are given below.
+
+### Flow control
+_Functional-verbose_ style is preferred for flow control. Flow control intervenes in the sequential execution of code—where execution might be forked, skipped, looped, etc. Some examples include `if`, `switch`, `case`, `while`, `defer`, `fork`, `for`, `forBy`, `block`.
+
+Notable exceptions include `do`, and `collect`, for which _Receiver-verbose_ style is preferred.
+
+#### `if`
+```supercollider
+// if - true only
+k.isNumber.if({
+	"okok".postln;
+	35 - 24
+});
+
+
+// if - true and false cases
+k.isNumber.if({
+	"oh yes".postln;
+	35
+}, {
+	"oh no".postln;
+	-1
+});
+
+// if - very short, no else
+k.isNumber.if({ "okok".postln });
+
+// if - very short, with else
+x = k.isNumber.if({ 35 }, { -1 });
+```
+
+#### `switch`
+```supercollider
+result = switch(a,
+	\one, { 1 },	// one-line function stays on same line [UND]
+	\two, {	2 },
+	\three, {	// multi-line function
+		"picked three - functional style".postln;
+		2
+	},
+	{ "default" }	// default case
+);
+
+// switch - very short
+x = a.switch(13, { 1 }, 24, { -1 });
+```
+#### `case`
+```supercollider
+result = case(
+	{ a == \one } { 1 }		// one-line function stays on same line [UND]
+	{ a == \two } {
+		"picked two".postln;
+		2
+	}
+	{ a == \three } { 3 }
+	{ "default" }
+);
+```
+
+#### `while`
+```supercollider
+(
+var i = 0;
+while({ i < 12 }, {  // start function on same line (coincides with defer/fork above)
+	i.postln;
+	i = i + 1;
+});
+"done".postln;
+)
+```
+
+#### `do`, `collect`
+```supercollider
+// multi-line
+(
+12.do({ |elem, i|
+	var myVar;
+
+	myVar = elem.squared;
+	elem.postln;
+	myVar.postln;
+})
+)
+
+// short, single line
+squares = 12.collect({ |elem| elem.squared });
+```
+
+#### `collect`
+```supercollider
+// multi-line
+(
+12.do({ |item, i|
+	var myVar;
+
+	myVar = item.squared;
+	item.postln;
+	myVar.postln;
+})
+)
+
+// short, single line
+12.do({ |item| item.postln });
+```
+
 For method calls on `Function`, especially those functions containing a multi-line code block, _Functional_ notation is preferred — _sparse_ with no additional arguments, _verbose_ when arguments follow the function. E.g. `fork`, `defer`, `block`, etc.
 ```supercollider
 // Functional - sparse
@@ -82,7 +183,6 @@ fork (
 	AppClock
 );
 ```
-Just remember: _"Functional on a function!"™_
 
 *An exception*—one-liners:
 ```supercollider
