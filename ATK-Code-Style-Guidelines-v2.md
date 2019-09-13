@@ -1,19 +1,26 @@
 _An overview of rules adopted for the ATK library in SC3_
 
-Table of Contents
-=================
-
-* [Table of Contents](#table-of-contents)
-  * [Overview](#overview)
-    * [Whitespace](#whitespace)
-    * [Operators](#operators)
-    * [Commas](#commas)
-    * [arg/var keyword](#argvar-keyword)
-    * [Flow control \- <strong>UNDECIDED</strong>](#flow-control---undecided)
-    * [fork and defer](#fork-and-defer)
+  * [Guidelines Overview](#guidelines-overview)
+  * [Style Hierarchy](#style-hierarchy)
+      * [1) Notation](#1-notation)
+      * [2) Verbosity](#2-verbosity)
+  * [Flow control](#flow-control)
+    * [if](#if)
+    * [switch](#switch)
+    * [case](#case)
+    * [while](#while)
+    * [do, collect](#do-collect)
+    * [fork, defer](#fork-defer)
+    * [Whitespace, operators, parentheses](#whitespace-operators-parentheses)
+    * [arg, var keywords](#arg-var-keywords)
     * [multi\-test comparisons](#multi-test-comparisons)
-    * [Instance methods in the local context \- <strong>UNDECIDED</strong>](#Instance-methods-in-the-local-context---undecided)
-    * [Coordinate and transform arguments \- <strong>UNDECIDED</strong>](#Coordinate-and-transform-arguments---undecided)
+    * [Instance methods in the local context](#instance-methods-in-the-local-context)
+    * [Coordinate and transform arguments](#coordinate-and-transform-arguments)
+      * [\.new()](#new)
+      * [Element Access](#element-access)
+      * [Comment spacing](#comment-spacing)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
@@ -65,25 +72,29 @@ Notable *exceptions* include [`do`](#do-collect) and [`collect`](#do-collect), f
 ### `if`
 ```supercollider
 // if - true only
-k.isNumber.if({
+if(k.isNumber, {
 	"okok".postln;
-	35 - 24
+	k = k * 35
 });
 
 // if - true and false cases
-k.isNumber.if({
+if(k.isNumber, {
 	"oh yes".postln;
-	35
+	k = k - 35
 }, {
 	"oh no".postln;
-	-1
+	k = nil
 });
 
-// if - very short, no else
-k.isNumber.if({ "okok".postln });
+// very short
+if(k.isNumber, { "okok".postln });
 
-// if - very short, with else
-x = k.isNumber.if({ 35 }, { -1 });
+// very short, with else
+x = if(k.isNumber, { k }, { nil });
+
+// receiver notation (exceptional)
+// enclose test in parentheses
+x = (k.isNumber).if({ k }, { nil });
 ```
 
 ### `switch`
@@ -190,6 +201,7 @@ defer({ mySlider.value_(0.7) }, 2);
 // exception: receiver notation ok on one line
 { mySlider.value_(0.7) }.defer(2);
 ```
+## Syntax Guidelines
 
 ### Whitespace, operators, parentheses
 - **Tabs** are used, not spaces. Tab length is set to 4 spaces.
@@ -201,6 +213,16 @@ defer({ mySlider.value_(0.7) }, 2);
   - `[1, 3, 9]`
 - Spaces are used to pad curly brackets, but not parentheses.
   - `fork({ 2.wait; "ok go!".postln })`
+- Use K&R style for multi-line functions:
+```supercollider
+if(v.isKindOf(Array), {
+	k = 4 + 4;
+	wrAttArr.(k, v)
+}, { 
+	k = 8 + 4;
+	wrAtt.(k, v) 
+});
+```
 - A **newline** is place at the end of every file.
 
 ### `arg`, `var` keywords
@@ -259,8 +281,6 @@ HoaYPR.ar(in, yaw, pitch, roll, order)
 HoaNFCtrl.ar(in, encRadius, decRadius, order)
 ```
 
-## Miscellaneous Guidelines
-
 #### `.new()`
 - `Object.new()` is preferred to `Object()`. Though in areas of dense object instantiation, `Object()` may be preferred (e.g. UI elements).
 
@@ -276,4 +296,18 @@ HoaNFCtrl.ar(in, encRadius, decRadius, order)
 	instance.initBeam(beamShape, nil)	// (beamShape, \amp)
 })
 ```
-- 
+
+#### Avoid extraneous compound operations
+- Avoid chaining too many methods together or performing calculations within the argument list of method calls. Use well-named temporary variables to carry your intermediate values along so it's clear what produces your returned values.
+```supercollider
+// Too crowded!
+set { ^(this.class.asString.keep(3).toUpper ++ this.order.asString).asSymbol }
+
+// longer but clearer
+set {
+	var classStr = this.class.asString.keep(3).toUpper;
+	var orderStr = this.order.asString;
+
+	^(classStr ++ orderStr).asSymbol
+}
+```
