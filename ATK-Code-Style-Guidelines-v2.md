@@ -21,7 +21,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 ## Guidelines Overview
 - The [SuperCollider Style Guidelines](https://github.com/supercollider/supercollider/wiki/Code-style-guidelines) are followed.
 - The ATK generally prefers _Receiver-verbose_.
-- Except for flow control, for which _Functional-verbose_ style is preferred. 
+- Except for [flow control](#flow-control), for which _Functional-verbose_ style is preferred. 
   - Notable exceptions are `do` and `collect`, for which _Receiver-verbose_ is also preferred.
 - Explicit expression is preferred over terse "Syntax Shortcut" code.
 - Deviations from the guidelines should be minimized, though local context may dictate that another style is decidedly more legible. For example one-line flow control.
@@ -41,7 +41,7 @@ series(3, 4, 10)
 #### 2) Verbosity
 - *Verbose* (Generally preferred)
 ```supercollider
-k.isNumber.if({			// includes parenthesis, compact, no space after 'if'
+if(k.isNumber, {		// includes parenthesis, compact, no space after 'if'
 	"This is true!".postln
 }, {				// comma-separated cases
 	"This is false!".postln
@@ -49,9 +49,9 @@ k.isNumber.if({			// includes parenthesis, compact, no space after 'if'
 ```
 - *Sparse* ("modern", not preferred)
 ```supercollider
-k.isNumber.if {			// no parenthesis, space follows 'if'
+if (k.isNumber) {		// spaces separate statements
 	"This is true!".postln 
-} {				// no comma, space separates cases
+} {
 	"This is false!".postln
 };
 ```
