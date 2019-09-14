@@ -156,7 +156,7 @@ squares = 12.collect({ |elem| elem.squared });
 
 ### `fork`, `defer`
 ```supercollider
-// fork/defer - multi-line, no second arg specified
+// multi-line, no second arg specified
 fork({
 	callMyAsyncProcess();
 	"giving the process some breathing room".postln;
@@ -174,7 +174,7 @@ defer(
 	}
 );
 
-// defer/fork - multi-line second arg specified
+// multi-line second arg specified
 fork({				// start function on same line
 	a = 45 / 23;
 	"okok".postln;
@@ -183,8 +183,7 @@ fork({				// start function on same line
 AppClock			// second arg on own line
 );
 
-// Functional-verbose
-// defer/fork - multi-line second arg specified
+// multi-line second arg specified
 // may be clearer in some cases...
 fork(
 	{			// ... to start function on following line
