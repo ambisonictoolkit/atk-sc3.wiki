@@ -4,13 +4,6 @@ _An overview of rules adopted for the ATK library in SC3_
 * [Style Hierarchy](#style-hierarchy)
     * [1) Notation](#1-notation)
     * [2) Verbosity](#2-verbosity)
-* [Flow control](#flow-control)
-  * [if](#if)
-  * [switch](#switch)
-  * [case](#case)
-  * [while](#while)
-  * [do, collect](#do-collect)
-  * [fork, defer](#fork-defer)
 * [Syntax Guidelines](#syntax-guidelines)
   * [Whitespace, operators, parentheses](#whitespace-operators-parentheses)
   * [arg, var keywords](#arg-var-keywords)
@@ -21,7 +14,13 @@ _An overview of rules adopted for the ATK library in SC3_
   * [Element Access](#element-access)
   * [Comment spacing](#comment-spacing)
   * [Avoid extraneous compound operations](#avoid-extraneous-compound-operations)
-
+* [Flow control](#flow-control)
+  * [if](#if)
+  * [switch](#switch)
+  * [case](#case)
+  * [while](#while)
+  * [do, collect](#do-collect)
+  * [fork, defer](#fork-defer)
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
 
@@ -63,6 +62,116 @@ if (k.isNumber) {		// spaces separate statements
 };
 ```
 
+## Syntax Guidelines
+
+### Whitespace, operators, parentheses
+- **Tabs** are used, not spaces. Tab length is set to 4 spaces.
+- Spaces should surround operators, including comparison operators.
+    - `if(a != 45, { a = a + 6 })`
+  - **Exceptions** include _fractions_ and _common quantities_:
+    - `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
+- Spaces always follow commas.
+  - `[1, 3, 9]`
+- Spaces are used to pad curly brackets, but not parentheses.
+  - `fork({ 2.wait; "ok go!".postln })`
+- Use K&R style for multi-line functions:
+```supercollider
+if(v.isKindOf(Array), {
+	k = 4 + 4;
+	wrAttArr.(k, v)
+}, { 
+	k = 8 + 4;
+	wrAtt.(k, v) 
+});
+```
+- A **newline** is place at the end of every file.
+
+### `arg`, `var` keywords
+- Use `|pipes|` instead of the `arg` keyword.
+- `var` keyword is always under first function line.
+  - An empty line following the var declarations can increase readability.
+
+
+### multi-test comparisons
+- `&&` and `||` are preferred over keywords `and:` and `or:`.
+- Multiple tests should be enclosed in their own parentheses.
+```supercollider
+if((test > 4) && (test2.isNil), { 
+	"yes".postln
+}, { 
+	"no".postln
+});
+```
+- **Exception**: when efficiency is a concern, the comparison keywords should be used, with the second test enclosed in curly braces.
+
+```supercollider
+if((test1 > 4) and: { test2.isNil }, { 
+	"yes".postln
+}, { 
+	"no".postln
+});
+```
+
+### Instance methods in the local context
+Within an instance method, use the keyword `this` to explicitly refer to instance variables.
+
+```supercollider
+MyClass {
+    var instVar;
+
+    instanceMethod { |arg|
+        this.instVar = arg 
+    }
+}
+```
+
+### Coordinate and transform arguments
+- Use `theta` and `phi` for _azimuth_ and _elevation_ angles, and `radius` for radial arguments.
+```supercollider
+HoaEncodeDirection.ar(in, theta, phi, radius, order)
+```
+
+- For a transform with a single angular argument, use `angle`.
+```supercollider
+HoaRotate.ar(in, angle, order)
+```
+
+- For a transform with multiple angular arguments, use names indicating roles.
+```supercollider
+HoaYPR.ar(in, yaw, pitch, roll, order)
+HoaNFCtrl.ar(in, encRadius, decRadius, order)
+```
+
+### `.new()`
+- `Object.new()` is preferred to `Object()`. Though in areas of dense object instantiation, `Object()` may be preferred (e.g. UI elements).
+
+### Element Access
+- `array[i]` is preferred to `array.at(i)`.
+
+### Comment spacing
+- Align nearby comments and offset from the code.
+```supercollider
+^(beamShape == nil).if({
+	instance.initBasic			// (\basic, \amp)
+}, {
+	instance.initBeam(beamShape, nil)	// (beamShape, \amp)
+})
+```
+
+### Avoid extraneous compound operations
+- Avoid chaining too many methods together or performing calculations within the argument list of method calls. Use well-named temporary variables to carry your intermediate values along so it's clear what produces your returned values.
+```supercollider
+// Too crowded!
+set { ^(this.class.asString.keep(3).toUpper ++ this.order.asString).asSymbol }
+
+// longer but clearer
+set {
+	var classStr = this.class.asString.keep(3).toUpper;
+	var orderStr = this.order.asString;
+
+	^(classStr ++ orderStr).asSymbol
+}
+```
 
 ## Flow control
 _Functional-verbose_ style is preferred for flow control. Flow control intervenes in the sequential execution of code—where execution might be forked, skipped, looped, etc. Some examples include [`if`](#if), [`switch`](#switch), [`case`](#case), [`while`](#while), [`fork`](#fork-defer), [`defer`](#fork-defer), `for`, `forBy`, `block`.
@@ -199,114 +308,4 @@ defer({ mySlider.value_(0.7) }, 2);
 
 // exception: receiver notation ok on one line
 { mySlider.value_(0.7) }.defer(2);
-```
-## Syntax Guidelines
-
-### Whitespace, operators, parentheses
-- **Tabs** are used, not spaces. Tab length is set to 4 spaces.
-- Spaces should surround operators, including comparison operators.
-    - `if(a != 45, { a = a + 6 })`
-  - **Exceptions** include _fractions_ and _common quantities_:
-    - `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
-- Spaces always follow commas.
-  - `[1, 3, 9]`
-- Spaces are used to pad curly brackets, but not parentheses.
-  - `fork({ 2.wait; "ok go!".postln })`
-- Use K&R style for multi-line functions:
-```supercollider
-if(v.isKindOf(Array), {
-	k = 4 + 4;
-	wrAttArr.(k, v)
-}, { 
-	k = 8 + 4;
-	wrAtt.(k, v) 
-});
-```
-- A **newline** is place at the end of every file.
-
-### `arg`, `var` keywords
-- Use `|pipes|` instead of the `arg` keyword.
-- `var` keyword is always under first function line.
-  - An empty line following the var declarations can increase readability.
-
-
-### multi-test comparisons
-- `&&` and `||` are preferred over keywords `and:` and `or:`.
-- Multiple tests should be enclosed in their own parentheses.
-```supercollider
-if((test > 4) && (test2.isNil), { 
-	"yes".postln
-}, { 
-	"no".postln
-});
-```
-- **Exception**: when efficiency is a concern, the comparison keywords should be used, with the second test enclosed in curly braces.
-
-```supercollider
-if((test1 > 4) and: { test2.isNil }, { 
-	"yes".postln
-}, { 
-	"no".postln
-});
-```
-
-### Instance methods in the local context
-Within an instance method, use the keyword `this` to explicitly refer to instance variables.
-
-```supercollider
-MyClass {
-    var instVar;
-
-    instanceMethod { |arg|
-        this.instVar = arg 
-    }
-}
-```
-
-### Coordinate and transform arguments
-- Use `theta` and `phi` for _azimuth_ and _elevation_ angles, and `radius` for radial arguments.
-```supercollider
-HoaEncodeDirection.ar(in, theta, phi, radius, order)
-```
-
-- For a transform with a single angular argument, use `angle`.
-```supercollider
-HoaRotate.ar(in, angle, order)
-```
-
-- For a transform with multiple angular arguments, use names indicating roles.
-```supercollider
-HoaYPR.ar(in, yaw, pitch, roll, order)
-HoaNFCtrl.ar(in, encRadius, decRadius, order)
-```
-
-### `.new()`
-- `Object.new()` is preferred to `Object()`. Though in areas of dense object instantiation, `Object()` may be preferred (e.g. UI elements).
-
-### Element Access
-- `array[i]` is preferred to `array.at(i)`.
-
-### Comment spacing
-- Align nearby comments and offset from the code.
-```supercollider
-^(beamShape == nil).if({
-	instance.initBasic			// (\basic, \amp)
-}, {
-	instance.initBeam(beamShape, nil)	// (beamShape, \amp)
-})
-```
-
-### Avoid extraneous compound operations
-- Avoid chaining too many methods together or performing calculations within the argument list of method calls. Use well-named temporary variables to carry your intermediate values along so it's clear what produces your returned values.
-```supercollider
-// Too crowded!
-set { ^(this.class.asString.keep(3).toUpper ++ this.order.asString).asSymbol }
-
-// longer but clearer
-set {
-	var classStr = this.class.asString.keep(3).toUpper;
-	var orderStr = this.order.asString;
-
-	^(classStr ++ orderStr).asSymbol
-}
 ```
