@@ -205,7 +205,7 @@ defer({ mySlider.value_(0.7) }, 2);
 
 ### Whitespace, operators, parentheses
 - **Tabs** are used, not spaces. Tab length is set to 4 spaces.
-- Spaces should surround operators, including caparison operators.
+- Spaces should surround operators, including comparison operators.
     - `if(a != 45, { a = a + 6 })`
   - **Exceptions** include _fractions_ and _common quantities_:
     - `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
