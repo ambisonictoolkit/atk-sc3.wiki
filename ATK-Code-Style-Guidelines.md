@@ -114,11 +114,11 @@ if((test1 > 4) and: { test2.isNil }, {
 ```
 
 ### Instance methods in the local context
-Within an instance method, use the keyword `this` to explicitly refer to instance variables.
+Within an instance method, use the keyword `this` to explicitly refer to instance variables with getters.
 
 ```supercollider
 MyClass {
-    var instVar;
+    var <instVar;
 
     instanceMethod { |arg|
         ^(this.instVar + arg) 
