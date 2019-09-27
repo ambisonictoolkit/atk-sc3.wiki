@@ -121,7 +121,7 @@ MyClass {
     var instVar;
 
     instanceMethod { |arg|
-        this.instVar = arg 
+        ^(this.instVar + arg) 
     }
 }
 ```
