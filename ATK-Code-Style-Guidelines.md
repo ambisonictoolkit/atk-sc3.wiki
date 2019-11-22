@@ -7,6 +7,7 @@ _An overview of rules adopted for the ATK library in SC3_
 * [Syntax Guidelines](#syntax-guidelines)
   * [Whitespace, operators, parentheses](#whitespace-operators-parentheses)
   * [arg, var keywords](#arg-var-keywords)
+  * [Symbols](#symbols)
   * [multi\-test comparisons](#multi-test-comparisons)
   * [Instance methods in the local context](#instance-methods-in-the-local-context)
   * [Coordinate and transform arguments](#coordinate-and-transform-arguments)
@@ -91,6 +92,9 @@ if(v.isKindOf(Array), {
 - Use `|pipes|` instead of the `arg` keyword.
 - `var` keyword is always under first function line.
   - An empty line following the var declarations can increase readability.
+
+### `Symbols`
+- Use preceding backslash notation rather than single quotes to declare and reference. E.g., `\mySymbol` is preferred to `'mySymbol'`.
 
 
 ### multi-test comparisons
