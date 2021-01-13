@@ -33,7 +33,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
   - Notable exceptions are [`do`](#do-collect) and [`collect`](#do-collect), for which _Receiver-verbose_ is also preferred.
 - Explicit expression is preferred over terse "Syntax Shortcut" code.
 - Deviations from the guidelines should be minimized, though local context may dictate that another style is decidedly more legible. For example one-line flow control.
-
+- It is recommended that developers avoid **Inline Compiler Warnings**.
+  - Set `LanguageConfig.postInlineWarnings_(true)` or tick Interpreter Options "Post Inline Warnings"
 
 ## Style Hierarchy
 Styles can be broken down into two differentiating characteristics:
@@ -182,6 +183,8 @@ set {
 _Functional-verbose_ style is preferred for flow control. Flow control intervenes in the sequential execution of code—where execution might be forked, skipped, looped, etc. Some examples include [`if`](#if), [`switch`](#switch), [`case`](#case), [`while`](#while), [`fork`](#fork-defer), [`defer`](#fork-defer), `for`, `forBy`, `block`.
 
 Notable *exceptions* include [`do`](#do-collect) and [`collect`](#do-collect), for which _Receiver-verbose_ style is preferred.
+
+For `if`, `while`, `switch` and `case` expressions, _avoid_ variable declarations within flow control functions. Doing so allows inline optimization and prevents **Inline Compiler Warnings**. Please review the [discussion here](https://doc.sccode.org/Reference/Control-Structures.html#Inline%20optimization). To maintain clarity, comment variable declarations made outside individual use case functions as facilitating inline optimization.
 
 ### `if`
 ```supercollider
