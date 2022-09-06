@@ -96,6 +96,32 @@ if(v.isKindOf(Array), {
 - Use `|pipes|` instead of the `arg` keyword.
 - `var` keyword is always under first function line.
   - An empty line following the var declarations can increase readability.
+  - For very short (e.g. 2-line) methods, omitting the space can be ok.
+```supercollider
+        // multi-line methods: space separating variable from statements preferred
+	magMagI {
+		var wp = this.wp;
+		var wu = this.wu;
+
+		^(wp * wu).sqrt
+	}
+
+	magI {
+		var i = this.intensity;
+
+		^Complex.new(
+			i.real.squared.sum.sqrt,
+			i.imag.squared.sum.sqrt
+		)
+	}
+
+        // 2-line methods: omitting space separating variable from statements ok
+	degree { |degree|
+		var res = this[degree.asHoaDegree.indices];
+		^(res.size == 1).if({ res = res[0] }, { res });
+	}
+
+```
 
 ### `Symbols`
 - Use preceding backslash notation rather than single quotes to declare and reference. E.g., `\mySymbol` is preferred to `'mySymbol'`.
