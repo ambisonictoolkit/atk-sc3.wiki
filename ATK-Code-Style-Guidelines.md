@@ -75,8 +75,9 @@ if (k.isNumber) {		// spaces separate statements
     - `1/2`, `pi/2`, `(3/2).sqrt`, `3.sqrt/2`, etc.
 - Spaces always follow commas.
   - `[1, 3, 9]`
-- Spaces are used to pad curly brackets, but not parentheses.
+- Spaces are used to pad curly brackets, but not parentheses or square brackets.
   - `fork({ 2.wait; "ok go!".postln })`
+  - `[1, 3, 9]`
 - Use K&R style for multi-line functions:
 ```supercollider
 if(v.isKindOf(Array), {
@@ -229,6 +230,7 @@ result = switch(a,
 // switch - very short
 x = a.switch(13, { 1 }, 24, { -1 });
 ```
+
 ### `case`
 ```supercollider
 result = case(
@@ -317,3 +319,12 @@ defer({ mySlider.value_(0.7) }, 2);
 // exception: receiver notation ok on one line
 { mySlider.value_(0.7) }.defer(2);
 ```
+
+
+## Docs (.schelp)
+
+### Line endings
+- Prefer to use *soft* wrapping in the IDE, rather than hard wrapping (manual newlines).
+  This allows easier future edits.
+  However, also avoid long paragraphs. This makes for more natural linebreaks in the `.schelp` files, as well as for more readable rendered docs.
+- No trailing whitespace (IDEs like Atom can be configured to remove it).
