@@ -336,7 +336,6 @@ fork(
 	{			// ... to start function on following line
 		a = 45 / 23;
 		"okok".postln;
-		
 	},
 	AppClock
 );
