@@ -250,7 +250,7 @@ result = switch(a,
 	\two, {	2 },
 	\three, {	// multi-line function
 		"picked three - functional style".postln;
-		2
+		3
 	},
 	{ "default" }	// default case on it's own line
 );
